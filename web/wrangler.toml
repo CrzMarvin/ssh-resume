@@ -1,0 +1,12 @@
+# Cloudflare Pages — static glass only.
+# Output dir is the static export root (`bun run export` → ./public).
+# No bun, no OpenTUI, no port 22. From this directory: npx wrangler pages deploy
+#
+# Do not set `main` to the WSS stub. That file is not a live proxy.
+# See ../deploy/worker-wss.stub.js and ../deploy/README.md.
+
+name = "ssh-resume"
+compatibility_date = "2026-08-20"
+pages_build_output_dir = "./public"
+
+# No [vars]. No account_id. Tokens stay in `npx wrangler login` / the dashboard.

@@ -1,0 +1,21 @@
+{
+  "name": "ssh-resume-opentui",
+  "module": "server.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/pngjs": "^6.0.5"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@opentui/core": "^0.4.5",
+    "@opentui/ssh": "^0.4.5",
+    "pngjs": "^7.0.0"
+  },
+  "scripts": {
+    "start": "bun run server.ts"
+  }
+}

@@ -1,0 +1,6 @@
+# SSH host keys (generated on first run)
+.ssh/
+
+# Build artifacts and runtime logs
+ssh-resume
+server.log

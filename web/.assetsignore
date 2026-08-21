@@ -1,0 +1,17 @@
+node_modules
+.git
+.DS_Store
+.wrangler
+.dev.vars
+.env
+.env.*
+bun.lock
+*.log
+server.ts
+export.ts
+*.ts
+tsconfig.json
+package.json
+wrangler.toml
+*.toml
+*.md

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ssh me.cx-opus.com</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --paper: #111111;
+        --ink: #cfc6b8;
+        --muted: #4e4e4e;
+        --accent: #2f8bff;
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --paper: #f4f1ea;
+        --ink: #1a1916;
+        --muted: #8f8a80;
+        --accent: #2f8bff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      ::selection {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      body {
+        font-family: TX-02, ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+      }
+
+      .page {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 24px 48px;
+      }
+
+      .sheet {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: min(1080px, 100%);
+        height: min(640px, calc(100vh - 112px));
+        margin: 0;
+        padding: 14px 0 16px;
+        background: var(--paper);
+        border: 1px dashed var(--muted);
+      }
+
+      .sheet > .title {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: var(--paper);
+        color: var(--accent);
+        padding: 0 12px;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        user-select: none;
+      }
+
+      .sheet > .note {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translate(-50%, 50%);
+        background: var(--paper);
+        color: var(--muted);
+        padding: 0 12px;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        user-select: none;
+      }
+
+      #terminal {
+        flex: 1;
+        min-height: 0;
+        background: var(--paper);
+        position: relative;
+        overflow: hidden;
+      }
+
+      #terminal canvas {
+        display: block;
+      }
+
+      .keybar {
+        width: min(1080px, 100%);
+        margin-top: 16px;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        user-select: none;
+      }
+
+      .keybar .key {
+        color: var(--ink);
+      }
+
+      .keybar .sep {
+        color: var(--muted);
+        margin: 0 10px;
+      }
+
+      noscript {
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+
+      noscript pre {
+        margin: 16px 24px;
+        color: var(--ink);
+        font: inherit;
+        white-space: pre-wrap;
+      }
+
+      @media (max-width: 720px) {
+        body {
+          overflow: auto;
+        }
+        .page {
+          padding: 32px 0 40px;
+          align-items: flex-start;
+          justify-content: flex-start;
+        }
+        /* Keep ~80-col PTY; the TUI is not a wrapping webpage. Pan to read. */
+        .sheet {
+          width: 1080px;
+          height: 640px;
+        }
+        .keybar {
+          width: 1080px;
+          padding: 0 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <section class="sheet">
+        <div class="title">[ SSH ME.CX-OPUS.COM ]</div>
+        <div id="terminal">
+          <noscript>
+            <pre>
+Cai Xin (BonHiver)  —  Director of R&D
+Lemon_Rum@outlook.com
+github.com/CrzMarvin
+
+this page needs javascript to paint the sheet
+            </pre>
+          </noscript>
+        </div>
+        <div class="note" id="status">connecting</div>
+      </section>
+      <nav class="keybar">
+        <span class="key">tab</span> cycle
+        <span class="sep">·</span>
+        <span class="key">arrows</span> cycle
+        <span class="sep">·</span>
+        <span class="key">t</span> theme
+        <span class="sep">·</span>
+        <span class="key">q</span> <span id="qverb">quit</span>
+      </nav>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

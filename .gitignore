@@ -1,0 +1,19 @@
+node_modules/
+**/node_modules/
+
+# SSH host keys (generated on first run)
+opentui/data/
+**/host_key
+charm/.ssh/
+charm/ssh-resume
+
+# Wrangler / Cloudflare local state
+.wrangler/
+**/.wrangler/
+.dev.vars
+**/.dev.vars
+.env
+.env.*
+
+# logs
+*.log
