@@ -124,8 +124,22 @@ npx wrangler pages deploy
 Git integration (optional): Pages project root = `ssh-resume/web`, build
 command empty, output `public` (toml already says so).
 
-Custom domain later: orange-cloud **443** on `me.cx-opus.com`. Do not orange-cloud
-port 22.
+Live (2026-08-21):
+
+- `https://me.cx-opus.com` — Worker static assets (`wrangler.assets.toml`, custom domain)
+- `https://ssh-resume.pages.dev` — Pages project `ssh-resume` (same `public/`)
+
+Redeploy glass:
+
+```sh
+cd ../web
+bun run export
+bunx wrangler deploy -c wrangler.assets.toml
+# optional pages mirror:
+bunx wrangler pages deploy ./public --project-name=ssh-resume --commit-dirty=true
+```
+
+Do not orange-cloud port 22. `ssh me.cx-opus.com` is a later VPS + grey-cloud job.
 
 Local Pages preview (static only):
 

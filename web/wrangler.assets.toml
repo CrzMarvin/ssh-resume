@@ -1,0 +1,13 @@
+# Worker static assets + custom domain.
+# Pages project `ssh-resume` already serves ssh-resume.pages.dev.
+# This attach is what provisions me.cx-opus.com (same pattern as vpn-analysis).
+name = "ssh-resume-web"
+compatibility_date = "2026-08-20"
+
+[assets]
+directory = "./public"
+not_found_handling = "single-page-application"
+
+[[routes]]
+pattern = "me.cx-opus.com"
+custom_domain = true
